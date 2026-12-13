@@ -1,16 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.dogmaxxingtrainer.controller.DogController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
-
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox fx:controller="cl.duoc.dogmaxxingtrainer.controller.DogController" fx:id="vboxPrincipal"
+      spacing="14" style="-fx-padding: 20; -fx-background-color: #f5f8f7;" xmlns:fx="http://javafx.com/fxml/1">
+    <Label fx:id="labelTitulo" text="DogMaxxing Trainer" style="-fx-text-fill: #155b50; -fx-font-size: 24; -fx-font-weight: bold;"/>
+    <GridPane fx:id="gridPaneDatos" hgap="16" vgap="5">
+        <Label fx:id="labelChip" text="Chip" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="textFieldChip" prefWidth="245" GridPane.columnIndex="0" GridPane.rowIndex="1" promptText="Automático al agregar"/>
+        <Label fx:id="labelIdJugador" text="ID jugador" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <TextField fx:id="textFieldIdJugador" prefWidth="245" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label fx:id="labelNombre" text="Nombre" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="textFieldNombre" prefWidth="245" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <Label fx:id="labelRaza" text="Raza" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <TextField fx:id="textFieldRaza" prefWidth="245" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Label fx:id="labelEdadMeses" text="Edad (meses)" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="textFieldEdadMeses" prefWidth="245" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Label fx:id="labelPesoKg" text="Peso (kg)" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <TextField fx:id="textFieldPesoKg" prefWidth="245" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label fx:id="labelAlturaCm" text="Altura (cm)" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="textFieldAlturaCm" prefWidth="245" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <Label fx:id="labelTipo" text="Tipo" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+        <TextField fx:id="textFieldTipo" prefWidth="245" GridPane.columnIndex="3" GridPane.rowIndex="3" editable="false"/>
+        <Label fx:id="labelNivel" text="Nivel" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="textFieldNivel" prefWidth="245" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <Label fx:id="labelEnergia" text="Energía" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        <TextField fx:id="textFieldEnergia" prefWidth="245" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+        <Label fx:id="labelSalud" text="Salud" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+        <TextField fx:id="textFieldSalud" prefWidth="245" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+        <Label fx:id="labelFelicidad" text="Felicidad" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+        <TextField fx:id="textFieldFelicidad" prefWidth="245" GridPane.columnIndex="3" GridPane.rowIndex="5"/>
+        <Label fx:id="labelEstado" text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+        <TextField fx:id="textFieldEstado" prefWidth="245" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+        <Label fx:id="labelMonedasCalculadas" text="Monedas" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+        <TextField fx:id="textFieldMonedasCalculadas" prefWidth="245" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+        <Label fx:id="labelAtributo1" text="Habilidad 1" GridPane.columnIndex="2" GridPane.rowIndex="6"/>
+        <TextField fx:id="textFieldAtributo1" prefWidth="245" GridPane.columnIndex="2" GridPane.rowIndex="7"/>
+        <Label fx:id="labelAtributo2" text="Habilidad 2" GridPane.columnIndex="3" GridPane.rowIndex="6"/>
+        <TextField fx:id="textFieldAtributo2" prefWidth="245" GridPane.columnIndex="3" GridPane.rowIndex="7"/>
+    </GridPane>
+    <HBox fx:id="hboxAcciones" spacing="10">
+        <Button fx:id="buttonAgregarPerro" text="Agregar" onAction="#agregarPerro"/>
+        <Button fx:id="buttonBuscarPerro" text="Buscar por chip" onAction="#buscarPerro"/>
+        <Button fx:id="buttonModificarPerro" text="Modificar" onAction="#modificarPerro"/>
+        <Button fx:id="buttonEliminarPerro" text="Eliminar" onAction="#eliminarPerro"/>
+        <Button fx:id="buttonLimpiar" text="Limpiar" onAction="#limpiar"/>
+    </HBox>
+    <TableView fx:id="tableViewPerros" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="tableColumnChip" text="Chip" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnIdJugador" text="ID jugador" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnNombre" text="Nombre" prefWidth="120"/>
+            <TableColumn fx:id="tableColumnRaza" text="Raza" prefWidth="120"/>
+            <TableColumn fx:id="tableColumnEdadMeses" text="Edad (meses)" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnPesoKg" text="Peso (kg)" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnAlturaCm" text="Altura (cm)" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnTipo" text="Tipo" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnNivel" text="Nivel" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnEnergia" text="Energía" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnSalud" text="Salud" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnFelicidad" text="Felicidad" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnEstado" text="Estado" prefWidth="84"/>
+            <TableColumn fx:id="tableColumnMonedasCalculadas" text="Monedas" prefWidth="84"/>
+        </columns>
+    </TableView>
 </VBox>
