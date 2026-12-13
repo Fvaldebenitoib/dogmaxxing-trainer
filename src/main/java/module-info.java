@@ -4,6 +4,7 @@ module cl.duoc.dogmaxxingtrainer {
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
+    requires java.sql;
 
     opens cl.duoc.dogmaxxingtrainer to javafx.fxml;
     exports cl.duoc.dogmaxxingtrainer;
