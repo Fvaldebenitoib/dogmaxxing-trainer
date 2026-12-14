@@ -9,7 +9,7 @@ public class Conexion {
 
     public Conexion() {
         try {
-            String url = "jdbc:mysql://localhost:3306/veterinaria";
+            String url = "jdbc:mysql://localhost:3306/dogmaxxing_trainer";
             String usuario = "root";
             String password = "";
 
