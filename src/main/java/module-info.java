@@ -12,4 +12,5 @@ module cl.duoc.dogmaxxingtrainer {
     opens cl.duoc.dogmaxxingtrainer.controller to javafx.fxml;
     exports cl.duoc.dogmaxxingtrainer.controller;
 
+    opens cl.duoc.dogmaxxingtrainer.model to javafx.base; // con esto la base de datos se muestra correctamente
 }
