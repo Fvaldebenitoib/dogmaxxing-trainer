@@ -178,6 +178,14 @@ public class DogController {
     protected void eliminarPerro() {
         try {
             int chip = leerChip();
+            Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+            alerta.setTitle("Confirmar eliminación");
+            alerta.setHeaderText("¿Eliminar al perro con chip " + chip + "?");
+            alerta.setContentText("Esta acción no se puede deshacer.");
+            ButtonType respuesta = alerta.showAndWait().orElse(ButtonType.CANCEL);
+            if(respuesta != ButtonType.OK){
+                return;
+            }
             boolean resp = new DogRepository().eliminarPerro(chip);
             if(resp){
                 mostrarMensaje("Perro eliminado");
