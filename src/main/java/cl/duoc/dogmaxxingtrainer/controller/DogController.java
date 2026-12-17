@@ -355,6 +355,25 @@ public class DogController {
         }
     }
 
+    @FXML private Button drako;
+    @FXML private Button kimbu;
+    @FXML private Button luna;
+    @FXML private Button bjorn;
+    @FXML private Button emma;
+    @FXML private Button rocky;
+    @FXML private Button celia;
+
+    private void seleccionarMascota(String nombre) {
+        for (Dog perro : tableViewPerros.getItems()) {
+            if (nombre.equalsIgnoreCase(perro.getNombre())) {
+                tableViewPerros.getSelectionModel().select(perro);
+                tableViewPerros.scrollTo(perro);
+                return;
+            }
+        }
+        mostrarMensaje("No hay una ficha de " + nombre + " en la tabla.");
+    }
+
     public void initialize() {
         textFieldAlturaCm.textProperty().addListener((obs, viejo, nuevo) -> actualizarTipo());
         tableViewPerros.getSelectionModel().selectedItemProperty().addListener((obs, viejo, p) -> {
