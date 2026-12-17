@@ -41,9 +41,9 @@ CREATE TABLE dogmaxxing_trainer.perro(
 INSERT INTO dogmaxxing_trainer.jugador VALUES(NULL, 'Felipe', 1, 0);
 INSERT INTO dogmaxxing_trainer.jugador VALUES(NULL, 'Martin', 1, 0);
 
-INSERT INTO dogmaxxing_trainer.perro VALUES(1000, 1, 'Luna', 'Poodle', 12, 5.2, 28, 'pequeno', 1, 100, 100, 100, 1, 15, 80, 90, NULL, NULL, NULL, NULL);
-INSERT INTO dogmaxxing_trainer.perro VALUES(NULL, 1, 'Max', 'Beagle', 24, 12, 40, 'mediano', 1, 100, 100, 100, 1, 20, NULL, NULL, 75, 85, NULL, NULL);
+INSERT INTO dogmaxxing_trainer.perro VALUES(1000, 1, 'Luna', 'Borador', 12, 5.2, 46, 'mediano', 1, 100, 100, 100, 1, 15, 80, 90, NULL, NULL, NULL, NULL);
+INSERT INTO dogmaxxing_trainer.perro VALUES(NULL, 1, 'Drako', 'Mestizo', 24, 12, 40, 'mediano', 1, 100, 100, 100, 1, 20, NULL, NULL, 75, 85, NULL, NULL);
 INSERT INTO dogmaxxing_trainer.perro VALUES(NULL, 2, 'Rocky', 'Pastor alemán', 36, 32, 60, 'grande', 1, 100, 100, 100, 1, 25, NULL, NULL, NULL, NULL, 95, 80);
-INSERT INTO dogmaxxing_trainer.perro VALUES(NULL, 2, 'Toby', 'Mestizo', 18, 9, 35, 'mediano', 1, 100, 100, 100, 1, 10, NULL, NULL, 70, 90, NULL, NULL);
+INSERT INTO dogmaxxing_trainer.perro VALUES(NULL, 2, 'Kimbu', 'Mestizo', 18, 4, 25, 'pequeno', 1, 100, 100, 100, 1, 10, 70, 90, NULL, NULL, NULL, NULL);
 
 SELECT chip, monedas_calculadas FROM perro;
