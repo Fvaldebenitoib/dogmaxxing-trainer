@@ -7,8 +7,8 @@ public class LargeDog extends Dog implements Entrenable {
     public LargeDog() {
     }
 
-    public LargeDog(int chip, int idJugador, String nombre, String raza, int edadMeses, double pesoKg, double alturaCm, int nivel, int energia, int salud, int felicidad, int estado, int fuerza, int proteccion) {
-        super(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm, nivel, energia, salud, felicidad, estado);
+    public LargeDog(int chip, Jugador jugador, String nombre, String raza, int edadMeses, double pesoKg, double alturaCm, int nivel, int energia, int salud, int felicidad, int estado, int fuerza, int proteccion) {
+        super(chip, jugador, nombre, raza, edadMeses, pesoKg, alturaCm, nivel, energia, salud, felicidad, estado);
         this.fuerza = fuerza;
         this.proteccion = proteccion;
     }

@@ -157,9 +157,10 @@ public class DogRepository {
             if(coneLocal==null){
                 throw new SQLException("No se pudo conectar a MySQL");
             }
-            String sql = "SELECT chip, id_jugador, nombre, raza, edad_meses, peso_kg, altura_cm, tipo, nivel, " +
+            String sql = "SELECT chip, perro.id_jugador, nombre, raza, edad_meses, peso_kg, altura_cm, tipo, perro.nivel, " +
                     "energia, salud, felicidad, estado, monedas_calculadas, agilidad, sociabilidad, " +
-                    "resistencia, obediencia, fuerza, proteccion FROM perro ORDER BY chip";
+                    "resistencia, obediencia, fuerza, proteccion, jugador.usuario, jugador.nivel, jugador.monedas " +
+                    "FROM perro JOIN jugador ON perro.id_jugador = jugador.id_jugador ORDER BY chip";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
             while( rs.next() ){
@@ -183,9 +184,10 @@ public class DogRepository {
             if(coneLocal==null){
                 throw new SQLException("No se pudo conectar a MySQL");
             }
-            String sql = "SELECT chip, id_jugador, nombre, raza, edad_meses, peso_kg, altura_cm, tipo, nivel, " +
+            String sql = "SELECT chip, perro.id_jugador, nombre, raza, edad_meses, peso_kg, altura_cm, tipo, perro.nivel, " +
                     "energia, salud, felicidad, estado, monedas_calculadas, agilidad, sociabilidad, " +
-                    "resistencia, obediencia, fuerza, proteccion FROM perro WHERE chip=?";
+                    "resistencia, obediencia, fuerza, proteccion, jugador.usuario, jugador.nivel, jugador.monedas " +
+                    "FROM perro JOIN jugador ON perro.id_jugador = jugador.id_jugador WHERE chip=?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ps.setInt(1, chip);
             ResultSet rs = ps.executeQuery();
@@ -205,7 +207,7 @@ public class DogRepository {
 
     private Dog leerPerro(ResultSet rs) throws SQLException {
         int chip = rs.getInt(1);
-        int idJugador = rs.getInt(2);
+        Jugador jugador = new Jugador(rs.getInt(2), rs.getString(21), rs.getInt(22), rs.getInt(23));
         String nombre = rs.getString(3);
         String raza = rs.getString(4);
         int edadMeses = rs.getInt(5);
@@ -220,19 +222,19 @@ public class DogRepository {
         if(tipo.equals("pequeno")){
             int agilidad = rs.getInt(15);
             int sociabilidad = rs.getInt(16);
-            return new SmallDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
+            return new SmallDog(chip, jugador, nombre, raza, edadMeses, pesoKg, alturaCm,
                     nivel, energia, salud, felicidad, estado, agilidad, sociabilidad);
         }
         if(tipo.equals("mediano")){
             int resistencia = rs.getInt(17);
             int obediencia = rs.getInt(18);
-            return new MediumDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
+            return new MediumDog(chip, jugador, nombre, raza, edadMeses, pesoKg, alturaCm,
                     nivel, energia, salud, felicidad, estado, resistencia, obediencia);
         }
         if(tipo.equals("grande")){
             int fuerza = rs.getInt(19);
             int proteccion = rs.getInt(20);
-            return new LargeDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
+            return new LargeDog(chip, jugador, nombre, raza, edadMeses, pesoKg, alturaCm,
                     nivel, energia, salud, felicidad, estado, fuerza, proteccion);
         }
         throw new SQLException("Error: Tipo de perro desconocido");

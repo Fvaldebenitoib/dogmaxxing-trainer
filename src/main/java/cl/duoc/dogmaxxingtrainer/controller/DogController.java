@@ -269,15 +269,17 @@ public class DogController {
             if(estado<1 || estado>3 || atributo1<1 || atributo1>100 || atributo2<1 || atributo2>100){
                 throw new IllegalArgumentException("Estado de 1 a 3 y habilidades de 1 a 100");
             }
+            Jugador jugador = new Jugador();
+            jugador.setIdJugador(idJugador);
             if(alturaCm<=30){
-                return new SmallDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
+                return new SmallDog(chip, jugador, nombre, raza, edadMeses, pesoKg, alturaCm,
                         nivel, energia, salud, felicidad, estado, atributo1, atributo2);
             }
             if(alturaCm<=50){
-                return new MediumDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
+                return new MediumDog(chip, jugador, nombre, raza, edadMeses, pesoKg, alturaCm,
                         nivel, energia, salud, felicidad, estado, atributo1, atributo2);
             }
-            return new LargeDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
+            return new LargeDog(chip, jugador, nombre, raza, edadMeses, pesoKg, alturaCm,
                     nivel, energia, salud, felicidad, estado, atributo1, atributo2);
         }catch(NumberFormatException ex){
             throw new IllegalArgumentException("Complete los campos numéricos y las dos habilidades");

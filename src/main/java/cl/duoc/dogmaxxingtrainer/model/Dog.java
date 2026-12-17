@@ -2,7 +2,7 @@ package cl.duoc.dogmaxxingtrainer.model;
 
 public abstract class Dog {
     private int chip;
-    private int idJugador;
+    private Jugador jugador = new Jugador();
     private String nombre;
     private String raza;
     private int edadMeses;
@@ -17,9 +17,9 @@ public abstract class Dog {
     public Dog() {
     }
 
-    public Dog(int chip, int idJugador, String nombre, String raza, int edadMeses, double pesoKg, double alturaCm, int nivel, int energia, int salud, int felicidad, int estado) {
+    public Dog(int chip, Jugador jugador, String nombre, String raza, int edadMeses, double pesoKg, double alturaCm, int nivel, int energia, int salud, int felicidad, int estado) {
         this.chip = chip;
-        this.idJugador = idJugador;
+        this.jugador = jugador;
         this.nombre = nombre;
         this.raza = raza;
         this.edadMeses = edadMeses;
@@ -40,12 +40,20 @@ public abstract class Dog {
         this.chip = chip;
     }
 
+    public Jugador getJugador() {
+        return jugador;
+    }
+
+    public void setJugador(Jugador jugador) {
+        this.jugador = jugador;
+    }
+
     public int getIdJugador() {
-        return idJugador;
+        return jugador.getIdJugador();
     }
 
     public void setIdJugador(int idJugador) {
-        this.idJugador = idJugador;
+        jugador.setIdJugador(idJugador);
     }
 
     public String getNombre() {
