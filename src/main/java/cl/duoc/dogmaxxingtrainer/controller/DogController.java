@@ -93,6 +93,10 @@ public class DogController {
     @FXML
     private Button buttonLimpiar;
     @FXML
+    private Label labelTotalPerros;
+    @FXML
+    private Label labelTotalMonedas;
+    @FXML
     private TableView<Dog> tableViewPerros;
     @FXML
     private TableColumn<Dog, Integer> tableColumnChip;
@@ -383,6 +387,15 @@ public class DogController {
 
             ObservableList<Dog> data = FXCollections.observableArrayList(new DogRepository().obtenerPerros());
             tableViewPerros.setItems(data);
+
+            int cantidad = 0;
+            int monedas = 0;
+            for(Dog p : data){
+                cantidad++;
+                monedas += p.calcularMonedas();
+            }
+            labelTotalPerros.setText("Perros: " + cantidad);
+            labelTotalMonedas.setText("Monedas: " + monedas);
         }catch(Exception ex){
             mostrarMensaje(ex.getMessage());
         }

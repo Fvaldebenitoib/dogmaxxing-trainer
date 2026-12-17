@@ -85,4 +85,8 @@
             <TableColumn fx:id="tableColumnMonedasCalculadas" text="Monedas" prefWidth="84"/>
         </columns>
     </TableView>
+    <HBox spacing="24" alignment="CENTER_RIGHT" style="-fx-font-weight: bold;">
+        <Label fx:id="labelTotalPerros" text="Perros: 0"/>
+        <Label fx:id="labelTotalMonedas" text="Monedas: 0"/>
+    </HBox>
 </VBox>
