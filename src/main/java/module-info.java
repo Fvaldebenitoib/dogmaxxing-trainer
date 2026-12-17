@@ -1,6 +1,7 @@
 module cl.duoc.dogmaxxingtrainer {
     requires javafx.controls;
     requires javafx.fxml;
+    requires org.kordamp.bootstrapfx.core;
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
