@@ -53,7 +53,7 @@
         <Label fx:id="labelEstado" text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
         <TextField fx:id="textFieldEstado" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
         <Label fx:id="labelMonedasCalculadas" text="Monedas" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
-        <TextField fx:id="textFieldMonedasCalculadas" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+        <TextField fx:id="textFieldMonedasCalculadas" editable="false" promptText="Automático" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
         <Label fx:id="labelAtributo1" text="Habilidad 1" GridPane.columnIndex="2" GridPane.rowIndex="6"/>
         <TextField fx:id="textFieldAtributo1" GridPane.columnIndex="2" GridPane.rowIndex="7"/>
         <Label fx:id="labelAtributo2" text="Habilidad 2" GridPane.columnIndex="3" GridPane.rowIndex="6"/>

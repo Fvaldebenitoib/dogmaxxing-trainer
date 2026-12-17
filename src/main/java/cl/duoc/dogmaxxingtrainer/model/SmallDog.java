@@ -7,8 +7,8 @@ public class SmallDog extends Dog {
     public SmallDog() {
     }
 
-    public SmallDog(int chip, int idJugador, String nombre, String raza, int edadMeses, double pesoKg, double alturaCm, int nivel, int energia, int salud, int felicidad, int estado, int monedasCalculadas, int agilidad, int sociabilidad) {
-        super(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm, nivel, energia, salud, felicidad, estado, monedasCalculadas);
+    public SmallDog(int chip, int idJugador, String nombre, String raza, int edadMeses, double pesoKg, double alturaCm, int nivel, int energia, int salud, int felicidad, int estado, int agilidad, int sociabilidad) {
+        super(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm, nivel, energia, salud, felicidad, estado);
         this.agilidad = agilidad;
         this.sociabilidad = sociabilidad;
     }
@@ -27,6 +27,11 @@ public class SmallDog extends Dog {
 
     public void setSociabilidad(int sociabilidad) {
         this.sociabilidad = sociabilidad;
+    }
+
+    @Override
+    public int calcularMonedas() {
+        return 10 + agilidad / 10;
     }
 
     @Override

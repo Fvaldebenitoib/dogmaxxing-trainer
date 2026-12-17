@@ -225,15 +225,14 @@ public class DogController {
             int salud = Integer.parseInt(textFieldSalud.getText().trim());
             int felicidad = Integer.parseInt(textFieldFelicidad.getText().trim());
             int estado = Integer.parseInt(textFieldEstado.getText().trim());
-            int monedasCalculadas = Integer.parseInt(textFieldMonedasCalculadas.getText().trim());
             int atributo1 = Integer.parseInt(textFieldAtributo1.getText().trim());
             int atributo2 = Integer.parseInt(textFieldAtributo2.getText().trim());
 
             if(nombre.isBlank() || raza.isBlank() || nombre.length()>60 || raza.length()>80){
                 throw new IllegalArgumentException("Ingrese nombre (hasta 60 caracteres) y raza (hasta 80)");
             }
-            if(idJugador<1 || edadMeses<0 || nivel<1 || monedasCalculadas<0){
-                throw new IllegalArgumentException("Revise el jugador, la edad, el nivel y las monedas");
+            if(idJugador<1 || edadMeses<0 || nivel<1){
+                throw new IllegalArgumentException("Revise el jugador, la edad y el nivel");
             }
             if(!Double.isFinite(pesoKg) || !Double.isFinite(alturaCm) || pesoKg<=0 || alturaCm<=0
                     || pesoKg>9999.99 || alturaCm>999.99 || Math.round(pesoKg*100)/100.0!=pesoKg
@@ -248,14 +247,14 @@ public class DogController {
             }
             if(alturaCm<=30){
                 return new SmallDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
-                        nivel, energia, salud, felicidad, estado, monedasCalculadas, atributo1, atributo2);
+                        nivel, energia, salud, felicidad, estado, atributo1, atributo2);
             }
             if(alturaCm<=50){
                 return new MediumDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
-                        nivel, energia, salud, felicidad, estado, monedasCalculadas, atributo1, atributo2);
+                        nivel, energia, salud, felicidad, estado, atributo1, atributo2);
             }
             return new LargeDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
-                    nivel, energia, salud, felicidad, estado, monedasCalculadas, atributo1, atributo2);
+                    nivel, energia, salud, felicidad, estado, atributo1, atributo2);
         }catch(NumberFormatException ex){
             throw new IllegalArgumentException("Complete los campos numéricos y las dos habilidades");
         }
@@ -300,7 +299,6 @@ public class DogController {
         textFieldSalud.setText(String.valueOf(p.getSalud()));
         textFieldFelicidad.setText(String.valueOf(p.getFelicidad()));
         textFieldEstado.setText(String.valueOf(p.getEstado()));
-        textFieldMonedasCalculadas.setText(String.valueOf(p.getMonedasCalculadas()));
         if(p instanceof SmallDog perro){
             textFieldAtributo1.setText(String.valueOf(perro.getAgilidad()));
             textFieldAtributo2.setText(String.valueOf(perro.getSociabilidad()));
@@ -311,6 +309,7 @@ public class DogController {
             textFieldAtributo1.setText(String.valueOf(perro.getFuerza()));
             textFieldAtributo2.setText(String.valueOf(perro.getProteccion()));
         }
+        textFieldMonedasCalculadas.setText(String.valueOf(p.calcularMonedas()));
     }
 
     public void mostrarMensaje(String mensaje) {
@@ -334,7 +333,7 @@ public class DogController {
         textFieldSalud.setText("100");
         textFieldFelicidad.setText("100");
         textFieldEstado.setText("1");
-        textFieldMonedasCalculadas.setText("0");
+        textFieldMonedasCalculadas.clear();
         textFieldAtributo1.clear();
         textFieldAtributo2.clear();
     }
@@ -392,6 +391,8 @@ public class DogController {
         rocky.setOnAction(event -> seleccionarMascota(rocky.getText()));
         celia.setOnAction(event -> seleccionarMascota(celia.getText()));
         textFieldAlturaCm.textProperty().addListener((obs, viejo, nuevo) -> actualizarTipo());
+        textFieldAlturaCm.textProperty().addListener((obs, viejo, nuevo) -> textFieldMonedasCalculadas.clear());
+        textFieldAtributo1.textProperty().addListener((obs, viejo, nuevo) -> textFieldMonedasCalculadas.clear());
         tableViewPerros.getSelectionModel().selectedItemProperty().addListener((obs, viejo, p) -> {
             if(p!=null){
                 cargarFormulario(p);

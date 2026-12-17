@@ -36,7 +36,7 @@ public class DogRepository {
             ps.setInt(10, p.getSalud() );
             ps.setInt(11, p.getFelicidad() );
             ps.setInt(12, p.getEstado() );
-            ps.setInt(13, p.getMonedasCalculadas() );
+            ps.setInt(13, p.calcularMonedas() );
             ps.setNull(14, Types.INTEGER);
             ps.setNull(15, Types.INTEGER);
             ps.setNull(16, Types.INTEGER);
@@ -92,7 +92,7 @@ public class DogRepository {
             ps.setInt(10, p.getSalud() );
             ps.setInt(11, p.getFelicidad() );
             ps.setInt(12, p.getEstado() );
-            ps.setInt(13, p.getMonedasCalculadas() );
+            ps.setInt(13, p.calcularMonedas() );
             ps.setNull(14, Types.INTEGER);
             ps.setNull(15, Types.INTEGER);
             ps.setNull(16, Types.INTEGER);
@@ -217,24 +217,23 @@ public class DogRepository {
         int salud = rs.getInt(11);
         int felicidad = rs.getInt(12);
         int estado = rs.getInt(13);
-        int monedasCalculadas = rs.getInt(14);
         if(tipo.equals("pequeno")){
             int agilidad = rs.getInt(15);
             int sociabilidad = rs.getInt(16);
             return new SmallDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
-                    nivel, energia, salud, felicidad, estado, monedasCalculadas, agilidad, sociabilidad);
+                    nivel, energia, salud, felicidad, estado, agilidad, sociabilidad);
         }
         if(tipo.equals("mediano")){
             int resistencia = rs.getInt(17);
             int obediencia = rs.getInt(18);
             return new MediumDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
-                    nivel, energia, salud, felicidad, estado, monedasCalculadas, resistencia, obediencia);
+                    nivel, energia, salud, felicidad, estado, resistencia, obediencia);
         }
         if(tipo.equals("grande")){
             int fuerza = rs.getInt(19);
             int proteccion = rs.getInt(20);
             return new LargeDog(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm,
-                    nivel, energia, salud, felicidad, estado, monedasCalculadas, fuerza, proteccion);
+                    nivel, energia, salud, felicidad, estado, fuerza, proteccion);
         }
         throw new SQLException("Error: Tipo de perro desconocido");
     }

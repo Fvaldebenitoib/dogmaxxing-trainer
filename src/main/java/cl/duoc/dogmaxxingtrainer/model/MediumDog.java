@@ -7,8 +7,8 @@ public class MediumDog extends Dog {
     public MediumDog() {
     }
 
-    public MediumDog(int chip, int idJugador, String nombre, String raza, int edadMeses, double pesoKg, double alturaCm, int nivel, int energia, int salud, int felicidad, int estado, int monedasCalculadas, int resistencia, int obediencia) {
-        super(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm, nivel, energia, salud, felicidad, estado, monedasCalculadas);
+    public MediumDog(int chip, int idJugador, String nombre, String raza, int edadMeses, double pesoKg, double alturaCm, int nivel, int energia, int salud, int felicidad, int estado, int resistencia, int obediencia) {
+        super(chip, idJugador, nombre, raza, edadMeses, pesoKg, alturaCm, nivel, energia, salud, felicidad, estado);
         this.resistencia = resistencia;
         this.obediencia = obediencia;
     }
@@ -27,6 +27,11 @@ public class MediumDog extends Dog {
 
     public void setObediencia(int obediencia) {
         this.obediencia = obediencia;
+    }
+
+    @Override
+    public int calcularMonedas() {
+        return 20 + resistencia / 10;
     }
 
     @Override

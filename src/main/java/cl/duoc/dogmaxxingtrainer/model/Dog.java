@@ -13,12 +13,11 @@ public abstract class Dog {
     private int salud;
     private int felicidad;
     private int estado;
-    private int monedasCalculadas;
 
     public Dog() {
     }
 
-    public Dog(int chip, int idJugador, String nombre, String raza, int edadMeses, double pesoKg, double alturaCm, int nivel, int energia, int salud, int felicidad, int estado, int monedasCalculadas) {
+    public Dog(int chip, int idJugador, String nombre, String raza, int edadMeses, double pesoKg, double alturaCm, int nivel, int energia, int salud, int felicidad, int estado) {
         this.chip = chip;
         this.idJugador = idJugador;
         this.nombre = nombre;
@@ -31,7 +30,6 @@ public abstract class Dog {
         this.salud = salud;
         this.felicidad = felicidad;
         this.estado = estado;
-        this.monedasCalculadas = monedasCalculadas;
     }
 
     public int getChip() {
@@ -131,12 +129,10 @@ public abstract class Dog {
     }
 
     public int getMonedasCalculadas() {
-        return monedasCalculadas;
+        return calcularMonedas();
     }
 
-    public void setMonedasCalculadas(int monedasCalculadas) {
-        this.monedasCalculadas = monedasCalculadas;
-    }
+    public abstract int calcularMonedas();
 
     public abstract String getTipo();
 }
