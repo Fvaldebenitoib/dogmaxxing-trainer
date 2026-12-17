@@ -375,6 +375,14 @@ public class DogController {
     }
 
     public void initialize() {
+        Mascotas.decorar(drako, kimbu, luna, bjorn, emma, rocky, celia);
+        drako.setOnAction(event -> seleccionarMascota(drako.getText()));
+        kimbu.setOnAction(event -> seleccionarMascota(kimbu.getText()));
+        luna.setOnAction(event -> seleccionarMascota(luna.getText()));
+        bjorn.setOnAction(event -> seleccionarMascota(bjorn.getText()));
+        emma.setOnAction(event -> seleccionarMascota(emma.getText()));
+        rocky.setOnAction(event -> seleccionarMascota(rocky.getText()));
+        celia.setOnAction(event -> seleccionarMascota(celia.getText()));
         textFieldAlturaCm.textProperty().addListener((obs, viejo, nuevo) -> actualizarTipo());
         tableViewPerros.getSelectionModel().selectedItemProperty().addListener((obs, viejo, p) -> {
             if(p!=null){
