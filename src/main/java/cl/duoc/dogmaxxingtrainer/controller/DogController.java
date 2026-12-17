@@ -175,6 +175,30 @@ public class DogController {
     }
 
     @FXML
+    protected void entrenarPerro() {
+        try {
+            int chip = leerChip();
+            DogRepository repo = new DogRepository();
+            Dog p = repo.obtenerPerro(chip);
+            if(p == null){
+                throw new IllegalArgumentException("Perro no existe");
+            }
+            if(p instanceof Entrenable perro){
+                perro.entrenar();
+                if(repo.modificarPerro(p)){
+                    cargarTabla();
+                    cargarFormulario(p);
+                    mostrarMensaje("Entrenamiento guardado");
+                }else{
+                    mostrarMensaje("No se pudo guardar el entrenamiento");
+                }
+            }
+        }catch(Exception ex){
+            mostrarMensaje(ex.getMessage());
+        }
+    }
+
+    @FXML
     protected void eliminarPerro() {
         try {
             int chip = leerChip();

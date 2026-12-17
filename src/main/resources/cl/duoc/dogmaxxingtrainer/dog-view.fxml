@@ -63,6 +63,7 @@
         <Button fx:id="buttonAgregarPerro" styleClass="btn, btn-primary" text="Agregar" onAction="#agregarPerro"/>
         <Button fx:id="buttonBuscarPerro" styleClass="btn, btn-default" text="Buscar por chip" onAction="#buscarPerro"/>
         <Button fx:id="buttonModificarPerro" styleClass="btn, btn-default" text="Modificar" onAction="#modificarPerro"/>
+        <Button fx:id="buttonEntrenarPerro" styleClass="btn, btn-default" text="Entrenar" onAction="#entrenarPerro"/>
         <Button fx:id="buttonEliminarPerro" styleClass="btn, btn-danger" text="Eliminar" onAction="#eliminarPerro"/>
         <Button fx:id="buttonLimpiar" styleClass="btn, btn-link" text="Limpiar" onAction="#limpiar"/>
     </HBox>

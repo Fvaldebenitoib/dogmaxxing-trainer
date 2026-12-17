@@ -1,6 +1,6 @@
 package cl.duoc.dogmaxxingtrainer.model;
 
-public class SmallDog extends Dog {
+public class SmallDog extends Dog implements Entrenable {
     private int agilidad;
     private int sociabilidad;
 
@@ -27,6 +27,18 @@ public class SmallDog extends Dog {
 
     public void setSociabilidad(int sociabilidad) {
         this.sociabilidad = sociabilidad;
+    }
+
+    @Override
+    public void entrenar() {
+        if(getEnergia() < 10){
+            throw new IllegalArgumentException("Se necesitan 10 puntos de energía para entrenar");
+        }
+        if(agilidad >= 100){
+            throw new IllegalArgumentException("La habilidad ya está al máximo");
+        }
+        agilidad = Math.min(100, agilidad + 5);
+        setEnergia(getEnergia() - 10);
     }
 
     @Override

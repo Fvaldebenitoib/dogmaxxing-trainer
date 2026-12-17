@@ -1,6 +1,6 @@
 package cl.duoc.dogmaxxingtrainer.model;
 
-public class LargeDog extends Dog {
+public class LargeDog extends Dog implements Entrenable {
     private int fuerza;
     private int proteccion;
 
@@ -27,6 +27,18 @@ public class LargeDog extends Dog {
 
     public void setProteccion(int proteccion) {
         this.proteccion = proteccion;
+    }
+
+    @Override
+    public void entrenar() {
+        if(getEnergia() < 10){
+            throw new IllegalArgumentException("Se necesitan 10 puntos de energía para entrenar");
+        }
+        if(fuerza >= 100){
+            throw new IllegalArgumentException("La habilidad ya está al máximo");
+        }
+        fuerza = Math.min(100, fuerza + 5);
+        setEnergia(getEnergia() - 10);
     }
 
     @Override
