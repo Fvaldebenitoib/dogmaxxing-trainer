@@ -136,6 +136,19 @@ public abstract class Dog {
         this.estado = estado;
     }
 
+    public void validarEditable() {
+        if(estado == 3){
+            throw new IllegalArgumentException("Un perro en estado 3 no se puede modificar, entrenar ni eliminar");
+        }
+    }
+
+    public void validarCambioEstado(int nuevo) {
+        validarEditable();
+        if(nuevo != estado && nuevo != estado + 1){
+            throw new IllegalArgumentException("Solo puede mantener el estado " + estado + " o avanzar al " + (estado + 1));
+        }
+    }
+
     public int getMonedasCalculadas() {
         return calcularMonedas();
     }

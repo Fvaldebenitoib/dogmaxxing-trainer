@@ -31,6 +31,7 @@ public class LargeDog extends Dog implements Entrenable {
 
     @Override
     public void entrenar() {
+        validarEditable();
         if(getEnergia() < 10){
             throw new IllegalArgumentException("Se necesitan 10 puntos de energía para entrenar");
         }

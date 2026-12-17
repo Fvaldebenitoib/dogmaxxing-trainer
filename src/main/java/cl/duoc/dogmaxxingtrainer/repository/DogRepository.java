@@ -69,6 +69,11 @@ public class DogRepository {
     }
 
     public boolean modificarPerro(Dog p) throws SQLException {
+        Dog actual = obtenerPerro(p.getChip());
+        if(actual == null){
+            return false;
+        }
+        actual.validarCambioEstado(p.getEstado());
         boolean resp = false;
         try {
             coneLocal = new Conexion().getCone();
@@ -78,7 +83,7 @@ public class DogRepository {
             String sql = "UPDATE perro SET id_jugador=?, nombre=?, raza=?, edad_meses=?, peso_kg=?, altura_cm=?, " +
                     "tipo=?, nivel=?, energia=?, salud=?, felicidad=?, estado=?, monedas_calculadas=?, " +
                     "agilidad=?, sociabilidad=?, resistencia=?, obediencia=?, fuerza=?, proteccion=? WHERE " +
-                    "chip=?";
+                    "chip=? AND estado=?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ps.setInt(1, p.getIdJugador() );
             ps.setString(2, p.getNombre() );
@@ -110,6 +115,7 @@ public class DogRepository {
                 ps.setInt(19, perro.getProteccion() );
             }
             ps.setInt(20, p.getChip() );
+            ps.setInt(21, actual.getEstado());
             int i = ps.executeUpdate();
             if(i==1){
                 resp = true;
@@ -126,15 +132,21 @@ public class DogRepository {
     }
 
     public boolean eliminarPerro(int chip) throws SQLException {
+        Dog actual = obtenerPerro(chip);
+        if(actual == null){
+            return false;
+        }
+        actual.validarEditable();
         boolean resp = false;
         try {
             coneLocal = new Conexion().getCone();
             if(coneLocal==null){
                 throw new SQLException("No se pudo conectar a MySQL");
             }
-            String sql = "DELETE FROM perro WHERE chip=?";
+            String sql = "DELETE FROM perro WHERE chip=? AND estado=?";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ps.setInt(1, chip);
+            ps.setInt(2, actual.getEstado());
             int i = ps.executeUpdate();
             if(i==1){
                 resp = true;
